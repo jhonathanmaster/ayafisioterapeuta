@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <rect x="28" y="34" width="252" height="252" rx="52" fill="#111827"/>
+  <path d="M 72 98 A 104 104 0 0 1 236 98" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+  <text x="154" y="196" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="94" letter-spacing="-2" fill="#FFFFFF">AYA</text>
+  <rect x="74" y="226" width="160" height="12" rx="6" fill="#FFFFFF"/>
+  <text x="322" y="128" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="52" letter-spacing="0.5" fill="#111827">AYA PROFESIONALES</text>
+  <text x="322" y="182" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="42" letter-spacing="1.2" fill="#111827">DE LA REHABILITACIÓN</text>
+  <rect x="322" y="202" width="180" height="6" rx="3" fill="#111827"/>
+  <text x="322" y="248" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="25" fill="#374151">Calidad para el Bienestar del ser humano!  ·  Buenaventura, Valle</text>
+</svg>

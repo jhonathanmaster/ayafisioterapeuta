@@ -744,6 +744,13 @@ button {
   flex-wrap: wrap;
 }
 
+.section-head__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .section-label {
   margin: 0 0 8px;
   font-size: 14px;
