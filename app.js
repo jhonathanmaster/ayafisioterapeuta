@@ -494,6 +494,12 @@ function renderReasonDetails() {
   document.getElementById("reason-description").textContent = reason.description;
   document.getElementById("reason-meta").textContent = reason.meta;
   document.getElementById("btn-reason-book").textContent = reason.cta;
+
+  const waBtn = document.getElementById("btn-reason-whatsapp");
+  if (waBtn) {
+    const msg = `Hola Dra. ${CLINIC_CONFIG.specialistName}, quiero consultar por WhatsApp sobre *${reason.label}* (${reason.defaultModality}) en AYA Profesionales de la Rehabilitación.`;
+    waBtn.href = `https://wa.me/${CLINIC_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+  }
 }
 
 function renderGoniometer() {

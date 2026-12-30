@@ -370,6 +370,16 @@ button {
   background: var(--whatsapp-hover);
 }
 
+.btn--light-outline {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.btn--light-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
 .btn--danger-ghost {
   background: transparent;
   color: var(--danger);
@@ -604,6 +614,13 @@ button {
   font-size: 13px;
   font-weight: 500;
   color: var(--teal);
+}
+
+.reason-panel__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -975,6 +992,13 @@ button {
   font-size: 16.5px;
   line-height: 1.62;
   color: #d2e5ea;
+}
+
+.about-actions {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .about-pillars {
@@ -1574,7 +1598,7 @@ button {
 
 .site-footer {
   background: #ffffff;
-  padding: 72px 0 48px;
+  padding: 72px 0 96px;
 }
 
 .contact-grid {
@@ -1821,6 +1845,35 @@ button {
   font-weight: 500;
 }
 
+.whatsapp-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--whatsapp);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 18px;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(21, 128, 61, 0.34);
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.whatsapp-fab:hover {
+  background: var(--whatsapp-hover);
+  transform: translateY(-2px);
+}
+
+.whatsapp-fab svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
 /* ==========================================================================
    Responsivo
    ========================================================================== */
@@ -1843,8 +1896,17 @@ button {
 @media (max-width: 768px) {
   .nav,
   .header__actions .btn--ghost,
-  .header__actions .btn--primary {
+  .header__actions .btn--primary,
+  .header__actions .btn--whatsapp {
     display: none;
+  }
+
+  .whatsapp-fab span {
+    display: none;
+  }
+
+  .whatsapp-fab {
+    padding: 14px;
   }
 
   .menu-toggle {
