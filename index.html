@@ -233,14 +233,19 @@
               <li>Drenaje linfático manual y ejercicio de flexibilidad</li>
               <li>Termoterapia y crioterapia terapéutica</li>
             </ul>
-            <a
-              href="https://wa.me/573128220688?text=Hola%20Dra.%20Angie%2C%20quiero%20consultar%20por%20WhatsApp%20sobre%20Fisioterapia%20y%20Rehabilitaci%C3%B3n%20en%20AYA."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="portfolio-card__link"
-            >
-              Consultar por WhatsApp
-            </a>
+            <div class="portfolio-card__actions">
+              <a
+                href="https://wa.me/573128220688?text=Hola%20Dra.%20Angie%2C%20quiero%20consultar%20por%20WhatsApp%20sobre%20Fisioterapia%20y%20Rehabilitaci%C3%B3n%20en%20AYA."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="portfolio-card__link"
+              >
+                Consultar por WhatsApp
+              </a>
+              <button type="button" class="portfolio-card__book" data-book-reason="rehabilitacion-fisica">
+                Agendar cita
+              </button>
+            </div>
           </article>
 
           <article class="portfolio-card">
@@ -253,14 +258,19 @@
               <li>Actividades grupales y clases de flexibilidad</li>
               <li>Depilación con cera con higiene clínica</li>
             </ul>
-            <a
-              href="https://wa.me/573128220688?text=Hola%20Dra.%20Angie%2C%20quiero%20consultar%20por%20WhatsApp%20sobre%20Masajes%2C%20Spa%20de%20Pies%20o%20Bienestar%20en%20AYA."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="portfolio-card__link"
-            >
-              Consultar por WhatsApp
-            </a>
+            <div class="portfolio-card__actions">
+              <a
+                href="https://wa.me/573128220688?text=Hola%20Dra.%20Angie%2C%20quiero%20consultar%20por%20WhatsApp%20sobre%20Masajes%2C%20Spa%20de%20Pies%20o%20Bienestar%20en%20AYA."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="portfolio-card__link"
+              >
+                Consultar por WhatsApp
+              </a>
+              <button type="button" class="portfolio-card__book" data-book-reason="bienestar-spa">
+                Agendar cita
+              </button>
+            </div>
           </article>
 
           <article class="portfolio-card">
@@ -273,14 +283,19 @@
               <li>Control de peso corporal y temperatura</li>
               <li>Atención particular, FOMAG y Coomeva Medicina Prepagada</li>
             </ul>
-            <a
-              href="https://wa.me/573128220688?text=Hola%20Dra.%20Angie%2C%20quiero%20consultar%20por%20WhatsApp%20sobre%20Asesor%C3%ADa%20en%20Salud%20o%20Toma%20de%20Signos%20Vitales."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="portfolio-card__link"
-            >
-              Consultar por WhatsApp
-            </a>
+            <div class="portfolio-card__actions">
+              <a
+                href="https://wa.me/573128220688?text=Hola%20Dra.%20Angie%2C%20quiero%20consultar%20por%20WhatsApp%20sobre%20Asesor%C3%ADa%20en%20Salud%20o%20Toma%20de%20Signos%20Vitales."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="portfolio-card__link"
+              >
+                Consultar por WhatsApp
+              </a>
+              <button type="button" class="portfolio-card__book" data-book-reason="derecho-medico">
+                Agendar cita
+              </button>
+            </div>
           </article>
 
           <article class="portfolio-card">
@@ -552,12 +567,27 @@
 
               <div class="summary-selects">
                 <div class="field">
-                  <label for="booking-reason" class="field__label">Motivo de atención</label>
+                  <label for="booking-reason" class="field__label">Categoría de atención</label>
                   <select id="booking-reason" class="field__control"></select>
                 </div>
                 <div class="field">
-                  <label for="booking-plan" class="field__label">Plan o tipo de cita</label>
+                  <label for="booking-service" class="field__label">Servicio específico</label>
+                  <select id="booking-service" class="field__control"></select>
+                </div>
+              </div>
+
+              <div class="summary-selects">
+                <div class="field">
+                  <label for="booking-plan" class="field__label">Plan o sesión</label>
                   <select id="booking-plan" class="field__control"></select>
+                </div>
+                <div class="field">
+                  <label for="booking-coverage" class="field__label">Tipo de atención / Convenio</label>
+                  <select id="booking-coverage" class="field__control">
+                    <option value="Particular">Particular</option>
+                    <option value="FOMAG">FOMAG</option>
+                    <option value="Coomeva Medicina Prepagada">Coomeva Medicina Prepagada</option>
+                  </select>
                 </div>
               </div>
 

@@ -32,6 +32,13 @@ const CLINIC_CONFIG = {
     {
       id: "rehabilitacion-fisica",
       label: "Rehabilitación Física",
+      services: [
+        "Rehabilitación Física (Terapia física)",
+        "Rehabilitación Postoperatoria / Accidente vial",
+        "Drenaje Linfático Manual",
+        "Termoterapia Clínica",
+        "Crioterapia Terapéutica",
+      ],
       title: "Terapia física, lumbalgia, postoperatorio, termoterapia, crioterapia y drenaje linfático",
       description:
         "Valoración funcional de columna y articulaciones, recuperación postoperatoria y tras accidentes viales, manejo del dolor laboral y protocolos con medios físicos clínicos.",
@@ -52,6 +59,12 @@ const CLINIC_CONFIG = {
     {
       id: "neurologica-domicilio",
       label: "Neurológica y Domicilio",
+      services: [
+        "Rehabilitación Neurológica (Terapia neurológica)",
+        "Fisioterapia Domiciliaria (Buenaventura)",
+        "Rehabilitación Adulto Mayor / Prevención de caídas",
+        "Rehabilitación Cardiopulmonar",
+      ],
       title: "Rehabilitación neurológica, adulto mayor, cuidado crítico y fisioterapia domiciliaria",
       description:
         "Terapia neurológica especializada (secuelas de ACV, movilidad y equilibrio), recuperación cardiopulmonar y sesiones en casa en Buenaventura para pacientes con movilidad reducida.",
@@ -72,6 +85,12 @@ const CLINIC_CONFIG = {
     {
       id: "deporte-flexibilidad",
       label: "Deporte y Flexibilidad",
+      services: [
+        "Acompañamiento Deportivo",
+        "Acondicionamiento Físico",
+        "Masaje Deportivo",
+        "Ejercicio de Flexibilidad / Actividades Grupales",
+      ],
       title: "Acompañamiento deportivo, acondicionamiento físico, masaje deportivo y clases grupales",
       description:
         "Recuperación de esguinces y desgarros, descarga muscular deportiva, ejercicios de flexibilidad para principiantes y acondicionamiento guiado por fisioterapeuta de la Escuela Nacional del Deporte.",
@@ -92,6 +111,13 @@ const CLINIC_CONFIG = {
     {
       id: "bienestar-spa",
       label: "Bienestar, Spa y Vitales",
+      services: [
+        "Masaje Relajante y Reductor",
+        "Día de SPA",
+        "Spa de Pies (Manicure / Pedicure / Hidratación)",
+        "Depilación con Cera",
+        "Toma de Signos Vitales (Presión, SpO2, Peso, Temp.)",
+      ],
       title: "Masaje relajante y reductor, Día de SPA, Spa de Pies, depilación con cera y signos vitales",
       description:
         "Cuidado integral en un entorno limpio y profesional: masajes terapéuticos, Spa de Pies (exfoliación, hidratación profunda y pintado en francés), depilación higiénica y toma de signos vitales.",
@@ -112,6 +138,11 @@ const CLINIC_CONFIG = {
     {
       id: "derecho-medico",
       label: "Asesoría en Salud y Derecho Médico",
+      services: [
+        "Asesoría en Salud y Derecho Médico",
+        "Revisión de Historia Clínica y Concepto Técnico",
+        "Orientación en Rehabilitación (EPS / ARL / FOMAG / SOAT)",
+      ],
       title: "Asesoría en salud, revisión de historia clínica, conceptos técnicos y derechos del paciente",
       description:
         "Orientación profesional con Magíster en Derecho Médico (Universidad Santiago de Cali) en procesos de rehabilitación, historia clínica, conceptos fisioterapéuticos y derechos ante EPS, ARL, FOMAG y SOAT.",
@@ -160,6 +191,15 @@ const CLINIC_CONFIG = {
       isLegal: false,
     },
     {
+      id: "sesion-individual",
+      name: "Sesión individual / Servicio puntual",
+      meta: "1 cita · Según servicio",
+      duration: 50,
+      description:
+        "Ideal para masajes terapéuticos, Spa de Pies, Día de SPA, depilación con cera, toma de signos vitales o clase de flexibilidad.",
+      isLegal: false,
+    },
+    {
       id: "ruta-derecho",
       name: "Ruta de Derecho Médico",
       meta: "45 min · Por etapas",
@@ -173,7 +213,9 @@ const CLINIC_CONFIG = {
 
 const state = {
   selectedReasonId: CLINIC_CONFIG.reasons[0].id,
+  selectedServiceName: CLINIC_CONFIG.reasons[0].services[0],
   selectedPlanId: "plan-alivio",
+  selectedCoverage: "Particular",
   selectedModality: "Consultorio",
   viewYear: null,
   viewMonth: null,
@@ -464,16 +506,32 @@ function renderReasonTabs() {
   renderReasonDetails();
 }
 
+function renderServiceOptions() {
+  const reason = getReason(state.selectedReasonId);
+  const selectEl = document.getElementById("booking-service");
+  if (!selectEl) return;
+  const list = reason.services || [reason.label];
+  if (!list.includes(state.selectedServiceName)) {
+    state.selectedServiceName = list[0];
+  }
+  selectEl.innerHTML = list
+    .map((s) => `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`)
+    .join("");
+  selectEl.value = state.selectedServiceName;
+}
+
 function selectReason(reasonId, syncDefaults = false) {
   state.selectedReasonId = reasonId;
   const reason = getReason(reasonId);
+  state.selectedServiceName = (reason.services && reason.services[0]) || reason.label;
 
   if (syncDefaults) {
-    state.selectedPlanId = reason.recommendedPlanId;
+    state.selectedPlanId = reason.id === "bienestar-spa" ? "sesion-individual" : reason.recommendedPlanId;
     setModality(reason.defaultModality);
   }
 
   document.getElementById("booking-reason").value = state.selectedReasonId;
+  renderServiceOptions();
   document.getElementById("booking-plan").value = state.selectedPlanId;
 
   document.querySelectorAll("[data-reason-id]").forEach((btn) => {
@@ -716,14 +774,13 @@ function renderTimeSlots() {
 }
 
 function updateSummary() {
-  const reason = getReason(state.selectedReasonId);
   const plan = getPlan(state.selectedPlanId);
 
-  document.getElementById("sum-reason-modality").textContent = `${reason.label} · ${state.selectedModality}`;
+  document.getElementById("sum-reason-modality").textContent = `${state.selectedServiceName} · ${state.selectedModality}`;
   const datePart = state.selectedDate ? formatShortDate(state.selectedDate) : "Fecha por elegir";
   const timePart = state.selectedTime ? formatTime12h(state.selectedTime) : "horario por elegir";
   document.getElementById("sum-datetime").textContent =
-    `${datePart}, ${timePart} · ${plan.name} · Con ${CLINIC_CONFIG.specialistName}`;
+    `${datePart}, ${timePart} · ${plan.name} · ${state.selectedCoverage}`;
 }
 
 function updateNextSlotCard() {
@@ -768,8 +825,9 @@ function buildWhatsAppURL(appt) {
     `*Código:* ${appt.code}`,
     `*Paciente:* ${appt.patientName}`,
     `*WhatsApp:* ${appt.patientPhone}`,
-    `*Motivo:* ${appt.reasonLabel}`,
-    `*Plan:* ${appt.planName}`,
+    `*Servicio:* ${appt.serviceName || appt.reasonLabel}`,
+    `*Plan / Tipo:* ${appt.planName}`,
+    `*Cobertura:* ${appt.coverage || "Particular"}`,
     `*Modalidad:* ${appt.modality}`,
     `*Fecha:* ${formatLongDate(appt.date)}`,
     `*Horario:* ${formatTime12h(appt.time)}`,
@@ -908,9 +966,11 @@ async function handleBookingSubmit(event) {
     id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
     code: generateBookingCode(),
     reasonId: reason.id,
-    reasonLabel: reason.label,
+    reasonLabel: state.selectedServiceName || reason.label,
+    serviceName: state.selectedServiceName || reason.label,
     planId: plan.id,
-    planName: plan.name,
+    planName: `${plan.name} (${state.selectedCoverage})`,
+    coverage: state.selectedCoverage,
     duration: plan.duration,
     modality: state.selectedModality,
     date: state.selectedDate,
@@ -1116,6 +1176,7 @@ function init() {
   updateAppointmentsBadge();
   setupNavigation();
   renderReasonTabs();
+  renderServiceOptions();
   renderPlans();
   renderGoniometer();
 
@@ -1143,7 +1204,26 @@ function init() {
   });
 
   document.getElementById("booking-reason").addEventListener("change", (e) => {
-    selectReason(e.target.value, false);
+    selectReason(e.target.value, true);
+  });
+
+  document.getElementById("booking-service").addEventListener("change", (e) => {
+    state.selectedServiceName = e.target.value;
+    updateSummary();
+  });
+
+  document.getElementById("booking-coverage").addEventListener("change", (e) => {
+    state.selectedCoverage = e.target.value;
+    updateSummary();
+  });
+
+  document.querySelectorAll("[data-book-reason]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectReason(btn.getAttribute("data-book-reason"), true);
+      showBookingForm();
+      document.getElementById("agendar").scrollIntoView({ behavior: "smooth" });
+      showToast(`Categoría seleccionada: ${getReason(state.selectedReasonId).label}`);
+    });
   });
 
   document.getElementById("booking-plan").addEventListener("change", (e) => {

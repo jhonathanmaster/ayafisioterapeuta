@@ -677,10 +677,18 @@ button {
   color: var(--aya-green);
 }
 
-.portfolio-card__link {
+.portfolio-card__actions {
   margin-top: 6px;
   padding-top: 14px;
   border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.portfolio-card__link {
   font-size: 14.5px;
   font-weight: 600;
   color: var(--whatsapp);
@@ -690,6 +698,21 @@ button {
 
 .portfolio-card__link:hover {
   text-decoration: underline;
+}
+
+.portfolio-card__book {
+  background: none;
+  border: 1px solid var(--petrol);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--petrol);
+}
+
+.portfolio-card__book:hover {
+  background: var(--petrol);
+  color: #ffffff;
 }
 
 /* ==========================================================================
