@@ -15,7 +15,6 @@ Fisioterapia clínica (física, neurológica, postoperatoria y deportiva), aseso
 ## Los 12 servicios y productos (listos para copiar y pegar)
 
 ### 1. Fisioterapia Integral — `01-fisioterapia.jpg`
-- **Precio:** `COP 60,000` *(Precio de oferta; precio anterior `COP 90,000`)*
 - **Descripción:**
   > Atención profesional en rehabilitación física, rehabilitación neurológica, recuperación postoperatoria, lumbalgias, acondicionamiento físico, acompañamiento deportivo, drenaje linfático, termoterapia y crioterapia.
   >
@@ -35,7 +34,6 @@ Fisioterapia clínica (física, neurológica, postoperatoria y deportiva), aseso
   > Jornada de bienestar y descanso total: masaje relajante, hidratación corporal y cuidado integral en un ambiente tranquilo. Ideal para regalarte una pausa o sorprender a alguien especial en Buenaventura. Atención con cita previa.
 
 ### 5. Spa de Pies — `05-spa-de-pie.jpg`
-- **Precio:** `COP 20,000` *(Precio anterior `COP 25,000`)*
 - **Descripción:**
   > Espacio higiénico y profesional para el cuidado de tus pies: manicure y/o pedicure, exfoliación, hidratación profunda de la piel de los pies y pintado en francés. Agenda tu turno por WhatsApp.
 
