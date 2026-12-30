@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AYA Profesionales de la Rehabilitación | Fisioterapia en Buenaventura — Angie Yulieth Arroyo Arroyo</title>
+  <meta
+    name="description"
+    content="Fisioterapia clínica en Buenaventura, Valle del Cauca. Rehabilitación osteomuscular, postoperatoria, domiciliaria y orientación en Derecho Médico con Angie Yulieth Arroyo Arroyo. Agenda tu cita online."
+  />
+  <meta name="theme-color" content="#0b3948" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b3948'/%3E%3Crect y='54' width='64' height='10' rx='2' fill='%2365a30d'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='22' fill='%23ffffff'%3EAYA%3C/text%3E%3C/svg%3E"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Ir al contenido principal</a>
+
+  <!-- Navegación principal -->
+  <header class="site-header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="brand" aria-label="AYA Profesionales de la Rehabilitación — Inicio">
+        <span class="brand__mark" aria-hidden="true">AYA</span>
+        <span class="brand__text">
+          <span class="brand__name">Angie Yulieth Arroyo Arroyo</span>
+          <span class="brand__role">Fisioterapeuta y Magíster en Derecho Médico</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#motivos" class="nav__link is-active">Motivos</a>
+        <a href="#planes" class="nav__link">Planes</a>
+        <a href="#sobre-mi" class="nav__link">Sobre mí</a>
+        <a href="#contacto" class="nav__link">Contacto</a>
+      </nav>
+
+      <div class="header__actions">
+        <button type="button" class="btn btn--ghost btn--sm" id="btn-open-appointments" aria-haspopup="dialog">
+          <span>Mis citas</span>
+          <span class="badge-count" id="appointments-count" hidden>0</span>
+        </button>
+        <a href="#agendar" class="btn btn--primary btn--sm">Agendar cita</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-drawer__nav" aria-label="Navegación móvil">
+        <a href="#motivos" class="mobile-drawer__link">Motivos de consulta</a>
+        <a href="#planes" class="mobile-drawer__link">Planes con seguimiento</a>
+        <a href="#sobre-mi" class="mobile-drawer__link">Sobre mí</a>
+        <a href="#agendar" class="mobile-drawer__link">Agendar cita online</a>
+        <a href="#contacto" class="mobile-drawer__link">Contacto y ubicación</a>
+        <div class="mobile-drawer__actions">
+          <button type="button" class="btn btn--outline btn--full" id="btn-open-appointments-mobile">
+            Mis citas agendadas
+          </button>
+          <a
+            href="https://wa.me/573128220688"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--whatsapp btn--full"
+          >
+            WhatsApp · 312 822 0688
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- Hero clínico fotográfico -->
+    <section class="hero" id="inicio">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="hero__location">Consultorio y atención a domicilio en Buenaventura, Valle</p>
+          <h1 class="hero__title">Fisioterapia clínica para aliviar el dolor y recuperar tu movilidad</h1>
+          <p class="hero__subtitle">
+            Atención personalizada con <strong>Angie Yulieth Arroyo Arroyo</strong>, Fisioterapeuta y Magíster en Derecho Médico.
+            Rehabilitación osteomuscular, recuperación postoperatoria y acompañamiento técnico en salud.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#agendar" class="btn btn--primary btn--lg">Agendar cita online</a>
+            <a
+              href="https://wa.me/573128220688?text=Hola%20Dra.%20Angie%2C%20quiero%20solicitar%20informaci%C3%B3n%20para%20agendar%20una%20cita%20de%20fisioterapia."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline btn--lg"
+            >
+              WhatsApp · 312 822 0688
+            </a>
+          </div>
+
+          <div class="hero__trust">
+            <div class="trust-item">
+              <strong>Diagnóstico claro</strong>
+              <span>Valoración desde la cita 1</span>
+            </div>
+            <div class="trust-item">
+              <strong>Consultorio o casa</strong>
+              <span>Ciudadela Colpuertos</span>
+            </div>
+            <div class="trust-item">
+              <strong>Derecho Médico</strong>
+              <span>Respaldo ético y técnico</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__photo">
+            <img
+              src="assets/hero-clinic.jpg"
+              alt="Consultorio clínico de fisioterapia AYA Profesionales de la Rehabilitación"
+              width="960"
+              height="720"
+              loading="eager"
+            />
+          </div>
+
+          <div class="next-slot-bar" id="next-slot-card">
+            <div class="next-slot-bar__info">
+              <span class="next-slot-bar__label">Próximo horario disponible</span>
+              <strong class="next-slot-bar__value tabular" id="next-slot-date">Cargando agenda…</strong>
+            </div>
+            <button type="button" class="btn btn--teal btn--sm" id="btn-quick-book">
+              Reservar turno
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selector interactivo por motivo real de consulta -->
+    <section class="selector-band" id="motivos" aria-label="Selector de motivos de consulta">
+      <div class="container">
+        <div class="selector-band__top">
+          <h2 class="selector-band__heading">¿Qué necesita atender?</h2>
+          <p class="selector-band__hint">
+            El motivo elegido actualiza los planes de seguimiento y se incluye automáticamente en su confirmación por WhatsApp.
+          </p>
+        </div>
+
+        <div class="reason-tabs" id="reason-tabs" role="tablist" aria-label="Motivos de atención fisioterapéutica">
+          <!-- Renderizado desde CLINIC_CONFIG.reasons -->
+        </div>
+
+        <div class="reason-panel" id="reason-panel" role="tabpanel">
+          <div class="reason-panel__copy">
+            <h3 id="reason-title"></h3>
+            <p id="reason-description"></p>
+            <span class="reason-panel__meta" id="reason-meta"></span>
+          </div>
+          <button type="button" class="btn btn--primary" id="btn-reason-book">
+            Agendar por este motivo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Planes con progreso medible (Arco goniométrico comparativo) -->
+    <section class="section" id="planes">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="section-label">Planes con seguimiento clínico</p>
+            <h2 class="section-title">Avance medido en grados, dolor y función</h2>
+          </div>
+          <div class="example-meta">
+            <span class="example-tag">Ejemplo</span>
+            <span class="example-caption" id="plan-example-caption">Caso de referencia: lumbalgia y movilidad de hombro</span>
+          </div>
+        </div>
+
+        <div class="plans-grid">
+          <!-- Panel visual goniométrico o etapas documentales (Derecho Médico) -->
+          <div class="goniometer-card" id="goniometer-card">
+            <div class="goniometer-card__top">
+              <div class="legend" id="goniometer-legend">
+                <span class="legend__item"><i class="swatch swatch--start"></i> Inicio</span>
+                <span class="legend__item"><i class="swatch swatch--mid"></i> Control (sesión 5)</span>
+                <span class="legend__item"><i class="swatch swatch--goal"></i> Meta (sesión 10)</span>
+              </div>
+              <span class="goniometer-card__unit tabular" id="goniometer-unit">Lectura goniométrica</span>
+            </div>
+
+            <!-- Vista arco clínico -->
+            <div class="goniometer-svg-wrap" id="goniometer-arc-view">
+              <svg viewBox="0 0 600 280" class="goniometer-svg" fill="none" aria-hidden="true">
+                <!-- Pista base externa (Meta) -->
+                <path d="M 60 250 A 240 240 0 0 1 540 250" stroke="#DCE7EB" stroke-width="18" />
+                <path id="arc-goal" d="M 60 250 A 240 240 0 0 1 540 250" stroke="#5F9E16" stroke-width="18" pathLength="100" stroke-dasharray="92 100" />
+
+                <!-- Pista media (Control) -->
+                <path d="M 105 250 A 195 195 0 0 1 495 250" stroke="#DCE7EB" stroke-width="18" />
+                <path id="arc-mid" d="M 105 250 A 195 195 0 0 1 495 250" stroke="#0E7C86" stroke-width="18" pathLength="100" stroke-dasharray="74 100" />
+
+                <!-- Pista interna (Inicio) -->
+                <path d="M 150 250 A 150 150 0 0 1 450 250" stroke="#DCE7EB" stroke-width="18" />
+                <path id="arc-start" d="M 150 250 A 150 150 0 0 1 450 250" stroke="#B0C6CC" stroke-width="18" pathLength="100" stroke-dasharray="44 100" />
+
+                <!-- Eje y pivote del goniómetro -->
+                <line x1="300" y1="250" x2="300" y2="22" stroke="#C8DBE0" stroke-width="1" stroke-dasharray="4 6" />
+                <circle cx="300" cy="250" r="6" fill="#0B3948" />
+              </svg>
+            </div>
+
+            <!-- Vista etapas documentales para Derecho Médico -->
+            <div class="legal-stages" id="legal-stages-view" hidden>
+              <div class="legal-stage">
+                <span class="legal-stage__step">Etapa 1</span>
+                <strong>Revisión de historia clínica y órdenes</strong>
+                <p>Análisis técnico de diagnósticos, remisiones, incapacidades y soportes emitidos por EPS, ARL o SOAT.</p>
+              </div>
+              <div class="legal-stage">
+                <span class="legal-stage__step">Etapa 2</span>
+                <strong>Valoración y concepto fisioterapéutico</strong>
+                <p>Evaluación funcional documentada con mediciones objetivas de limitación, secuelas o necesidad de rehabilitación.</p>
+              </div>
+              <div class="legal-stage">
+                <span class="legal-stage__step">Etapa 3</span>
+                <strong>Orientación en derechos del paciente</strong>
+                <p>Ruta clara frente a barreras de autorización, continuidad de terapias presenciales o domiciliarias y soporte pericial.</p>
+              </div>
+            </div>
+
+            <div class="metrics-row" id="goniometer-metrics">
+              <div class="metric">
+                <span class="metric__label" id="metric-1-label">Movilidad articular</span>
+                <strong class="metric__val tabular" id="metric-1-val">85° a 165°</strong>
+                <span class="metric__note" id="metric-1-note">Ampliación progresiva</span>
+              </div>
+              <div class="metric">
+                <span class="metric__label" id="metric-2-label">Dolor en escala EVA</span>
+                <strong class="metric__val metric__val--teal tabular" id="metric-2-val">7/10 a 1/10</strong>
+                <span class="metric__note" id="metric-2-note">Control sin recaídas</span>
+              </div>
+              <div class="metric">
+                <span class="metric__label" id="metric-3-label">Función diaria</span>
+                <strong class="metric__val metric__val--green tabular" id="metric-3-val">40% a 95%</strong>
+                <span class="metric__note" id="metric-3-note">Retorno laboral y casa</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lista de planes seleccionables -->
+          <div class="plan-list" id="plan-list">
+            <!-- Renderizado desde CLINIC_CONFIG.plans -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre mí: banda clínica oscura -->
+    <section class="about-band" id="sobre-mi">
+      <div class="container">
+        <div class="about-top">
+          <div class="about-media">
+            <div class="about-photo">
+              <!-- Nota: Reemplaza assets/valoracion-clinica.jpg por una fotografía profesional de Angie cuando la tengas -->
+              <img
+                src="assets/valoracion-clinica.jpg"
+                alt="Mesa de valoración clínica con goniómetro e historia clínica en AYA Profesionales de la Rehabilitación"
+                width="720"
+                height="540"
+                loading="lazy"
+              />
+            </div>
+            <div class="about-caption">
+              <strong>Angie Yulieth Arroyo Arroyo</strong>
+              <span class="about-caption__role">Fisioterapeuta · Magíster en Derecho Médico</span>
+              <span class="about-caption__note">AYA Profesionales de la Rehabilitación · Buenaventura, Valle</span>
+            </div>
+          </div>
+
+          <div class="about-intro">
+            <p class="about-label">Sobre mí</p>
+            <h2 class="about-title">Rigor clínico en rehabilitación y respaldo real en Derecho Médico</h2>
+            <p class="about-lead">
+              En <strong>AYA Profesionales de la Rehabilitación</strong> combino la fisioterapia basada en evidencia
+              con mi formación como <strong>Magíster en Derecho Médico</strong>. Esto me permite acompañar cada proceso
+              de recuperación en Buenaventura con criterio técnico, ética profesional y defensa clara de los derechos
+              del paciente.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-pillars">
+          <article class="pillar">
+            <span class="pillar__tag">Formación</span>
+            <h3>Fisioterapia y Derecho Médico</h3>
+            <p>
+              Profesional en rehabilitación física y Magíster en Derecho Médico, integrando evaluación funcional,
+              terapia manual y conocimiento normativo en salud.
+            </p>
+          </article>
+          <article class="pillar">
+            <span class="pillar__tag">Experiencia</span>
+            <h3>Consulta, domicilio y secuelas</h3>
+            <p>
+              Manejo de lumbalgia y trastornos laborales, rehabilitación postoperatoria y tras accidentes de tránsito,
+              terapia domiciliaria geriátrica y conceptos técnicos funcionales.
+            </p>
+          </article>
+          <article class="pillar">
+            <span class="pillar__tag">Filosofía</span>
+            <h3>Medir para recuperar con claridad</h3>
+            <p>
+              Cada paciente conoce desde la primera consulta su diagnóstico funcional, el plan de sesiones y cómo
+              evaluaremos su avance en movilidad, dolor y autonomía.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agenda Mensual Online + Confirmación por WhatsApp -->
+    <section class="section section--tinted" id="agendar">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="section-label">Agenda online</p>
+            <h2 class="section-title">Reserva tu día y horario</h2>
+          </div>
+
+          <div class="modality-tabs" role="radiogroup" aria-label="Modalidad de atención">
+            <label class="modality-tab">
+              <input type="radio" name="modality" value="Consultorio" checked />
+              <span>Consultorio</span>
+            </label>
+            <label class="modality-tab">
+              <input type="radio" name="modality" value="A domicilio" />
+              <span>A domicilio</span>
+            </label>
+            <label class="modality-tab">
+              <input type="radio" name="modality" value="Virtual" />
+              <span>Virtual</span>
+            </label>
+          </div>
+        </div>
+
+        <form id="booking-form" class="booking-grid" novalidate>
+          <!-- Calendario mensual -->
+          <div class="calendar-card">
+            <div class="calendar-card__head">
+              <h3 id="cal-month-label" aria-live="polite">Mes Año</h3>
+              <div class="calendar-nav">
+                <button type="button" class="cal-nav-btn" id="cal-prev" aria-label="Mes anterior">Anterior</button>
+                <button type="button" class="cal-nav-btn" id="cal-next" aria-label="Mes siguiente">Siguiente</button>
+              </div>
+            </div>
+
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>Lun</span>
+              <span>Mar</span>
+              <span>Mié</span>
+              <span>Jue</span>
+              <span>Vie</span>
+              <span>Sáb</span>
+              <span>Dom</span>
+            </div>
+
+            <div class="calendar-days" id="calendar-days" role="grid" aria-label="Días disponibles del mes"></div>
+
+            <div class="calendar-footer">
+              <div class="calendar-legend">
+                <span><i class="legend-dot legend-dot--avail"></i> Disponible</span>
+                <span><i class="legend-dot legend-dot--selected"></i> Día elegido</span>
+                <span><i class="legend-dot legend-dot--closed"></i> Cerrado / sin cupos</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Horarios + Datos + Confirmación WhatsApp -->
+          <div class="booking-right">
+            <div class="slots-card">
+              <div class="slots-card__head">
+                <h3 id="slots-date-title">Selecciona una fecha</h3>
+                <span class="slots-card__count" id="slots-availability-count"></span>
+              </div>
+              <div id="slots-container" class="slots-groups"></div>
+            </div>
+
+            <div class="summary-card">
+              <div class="summary-card__head">
+                <span class="summary-card__eyebrow">Resumen de su cita</span>
+                <strong class="summary-card__title" id="sum-reason-modality">Espalda y trabajo · Consultorio</strong>
+                <p class="summary-card__meta" id="sum-datetime">Selecciona fecha y horario · Con Angie Yulieth Arroyo Arroyo</p>
+              </div>
+
+              <div class="summary-selects">
+                <div class="field">
+                  <label for="booking-reason" class="field__label">Motivo de atención</label>
+                  <select id="booking-reason" class="field__control"></select>
+                </div>
+                <div class="field">
+                  <label for="booking-plan" class="field__label">Plan o tipo de cita</label>
+                  <select id="booking-plan" class="field__control"></select>
+                </div>
+              </div>
+
+              <div class="summary-inputs">
+                <div class="field">
+                  <label for="patient-name" class="field__label">Nombre completo <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="patient-name"
+                    class="field__control"
+                    placeholder="Ej. María Fernanda Torres"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="patient-phone" class="field__label">WhatsApp / Celular <span class="req">*</span></label>
+                  <input
+                    type="tel"
+                    id="patient-phone"
+                    class="field__control"
+                    placeholder="Ej. 312 000 0000"
+                    autocomplete="tel"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="patient-notes" class="field__label">Notas breves o dirección si es domicilio (opcional)</label>
+                <input
+                  type="text"
+                  id="patient-notes"
+                  class="field__control"
+                  placeholder="Ej. Dolor lumbar al cargar / Orden médica / Barrio en Buenaventura"
+                />
+              </div>
+
+              <label class="consent-check">
+                <input type="checkbox" id="patient-consent" required />
+                <span>
+                  Autorizo usar mis datos de contacto para gestionar mi cita en
+                  <strong>AYA Profesionales de la Rehabilitación</strong> (Ley 1581 de 2012).
+                </span>
+              </label>
+
+              <div class="form-error" id="booking-error" role="alert" hidden></div>
+
+              <div class="summary-actions">
+                <button type="submit" class="btn btn--whatsapp btn--lg summary-actions__main" id="btn-submit-booking">
+                  Reservar y confirmar por WhatsApp
+                </button>
+                <span class="summary-actions__phone tabular">312 822 0688</span>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <!-- Panel de confirmación tras reservar -->
+        <div class="confirmation-card" id="booking-confirmation" hidden>
+          <span class="confirmation-code tabular" id="conf-code">CÓDIGO: AYA-0000</span>
+          <h3>Tu cita quedó reservada en la agenda</h3>
+          <p class="confirmation-lead">
+            Bloqueamos tu horario en este dispositivo. Pulsa el botón de WhatsApp para enviar el resumen completo a la Dra. Angie Yulieth Arroyo Arroyo.
+          </p>
+
+          <dl class="confirmation-details" id="conf-details"></dl>
+
+          <div class="confirmation-actions">
+            <a
+              href="#"
+              id="conf-whatsapp-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--whatsapp btn--lg"
+            >
+              Confirmar por WhatsApp
+            </a>
+            <button type="button" id="conf-download-ics" class="btn btn--outline btn--lg">
+              Agregar a mi calendario (.ics)
+            </button>
+          </div>
+
+          <div class="confirmation-secondary">
+            <button type="button" id="conf-new-booking" class="text-btn">Agendar otra cita</button>
+            <button type="button" id="conf-view-all" class="text-btn">Ver mis citas</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preguntas frecuentes -->
+    <section class="section section--compact" id="faq">
+      <div class="container container--narrow">
+        <p class="section-label">Información para pacientes</p>
+        <h2 class="section-title">Preguntas frecuentes</h2>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Qué debo llevar a mi primera valoración de fisioterapia?</summary>
+            <p>
+              Asiste con ropa cómoda que permita evaluar la zona con molestia y trae exámenes diagnósticos recientes
+              (radiografías, resonancias, ecografías) u órdenes médicas si las tienes.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Atienden a domicilio en Buenaventura?</summary>
+            <p>
+              Sí. Realizamos rehabilitación domiciliaria en Buenaventura para adultos mayores, postoperatorios recientes
+              o pacientes con dificultad de traslado. Solo elige la modalidad <strong>A domicilio</strong> en la agenda.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo funciona la orientación en Derecho Médico?</summary>
+            <p>
+              Como Magíster en Derecho Médico, Angie Yulieth Arroyo Arroyo revisa la historia clínica, emite conceptos
+              técnicos fisioterapéuticos claros y orienta sobre derechos de acceso y continuidad en rehabilitación ante EPS, ARL o SOAT.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo reprogramo o cancelo una cita reservada?</summary>
+            <p>
+              Puedes gestionarla desde <strong>Mis citas</strong> en la parte superior o escribirnos directamente al WhatsApp
+              <strong>312 822 0688</strong> con al menos 4 horas de antelación.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contacto y Ubicación -->
+  <footer class="site-footer" id="contacto">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-main">
+          <p class="section-label">Consultorio en Buenaventura, Valle del Cauca</p>
+          <h2 class="contact-address">Ciudadela Colpuertos, 3 etapa, Casa 14</h2>
+
+          <div class="contact-meta">
+            <div class="contact-meta__item">
+              <span>WhatsApp y teléfono</span>
+              <a href="tel:+573128220688" class="tabular">312 822 0688</a>
+            </div>
+            <div class="contact-meta__item">
+              <span>Correo electrónico</span>
+              <a href="mailto:ayafisioterapeuta@gmail.com">ayafisioterapeuta@gmail.com</a>
+            </div>
+            <div class="contact-meta__item">
+              <span>Cómo llegar</span>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Ciudadela+Colpuertos+3+etapa+Buenaventura+Valle+del+Cauca"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-meta__link"
+              >
+                Abrir en Google Maps ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hours-card" aria-label="Horarios de atención">
+          <span class="hours-card__label">Horarios de atención</span>
+          <div class="hours-card__block">
+            <strong>Lunes a Viernes</strong>
+            <span>8:00 a. m. a 12:00 m. y 2:00 p. m. a 6:00 p. m.</span>
+          </div>
+          <div class="hours-card__block">
+            <strong>Sábados</strong>
+            <span>8:00 a. m. a 1:00 p. m. · Domingos cerrado</span>
+          </div>
+          <a
+            href="https://wa.me/573128220688?text=Hola%2C%20necesito%20indicaciones%20para%20llegar%20al%20consultorio%20AYA%20en%20Ciudadela%20Colpuertos."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--whatsapp btn--full"
+          >
+            Pedir indicaciones por WhatsApp
+          </a>
+        </aside>
+      </div>
+
+      <div class="footer-bottom">
+        <span>AYA Profesionales de la Rehabilitación · Angie Yulieth Arroyo Arroyo</span>
+        <span>
+          <a href="https://ayafisioterapeuta.coldesoft.com" target="_blank" rel="noopener noreferrer">ayafisioterapeuta.coldesoft.com</a>
+          · Buenaventura, Valle del Cauca · © <span id="current-year">2026</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Mis Citas -->
+  <div class="modal-backdrop" id="appointments-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-title">Mis citas agendadas</h3>
+          <p class="modal-subtitle">Consulta, descarga al calendario (.ics) o cancela las citas guardadas en este navegador.</p>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-modal" aria-label="Cerrar ventana">×</button>
+      </div>
+      <div class="modal-body" id="appointments-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
