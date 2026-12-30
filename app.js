@@ -13,6 +13,9 @@ const CLINIC_CONFIG = {
   website: "ayafisioterapeuta.coldesoft.com",
   address: "Ciudadela Colpuertos, 3 etapa, Casa 14, Buenaventura - Valle",
   storageKey: "aya_fisioterapia_appointments_v2",
+  // Pega aquí la URL /exec de tu Google Apps Script (ver google-calendar/INSTALACION.md)
+  // Cuando esté configurada, las citas se guardan y bloquean en tiempo real en Google Calendar.
+  googleCalendarApiUrl: "",
 
   schedule: {
     weekday: {
@@ -178,6 +181,10 @@ const state = {
   selectedTime: null,
   appointments: [],
   lastConfirmed: null,
+  remoteBusyByMonth: {}, // { "YYYY-MM": { "YYYY-MM-DD": ["09:00", ...] } }
+  loadedMonths: new Set(),
+  isLoadingCalendar: false,
+  isSubmitting: false,
 };
 
 const MONTHS_ES = [
@@ -274,11 +281,106 @@ function saveAppointments(list) {
 }
 
 function getBookedTimesForDate(isoDate) {
-  return new Set(
-    state.appointments
-      .filter((a) => a.date === isoDate && a.status !== "cancelled")
-      .map((a) => a.time)
-  );
+  const localTimes = state.appointments
+    .filter((a) => a.date === isoDate && a.status !== "cancelled")
+    .map((a) => a.time);
+
+  const monthKey = isoDate.slice(0, 7);
+  const remoteMonth = state.remoteBusyByMonth[monthKey] || {};
+  const remoteTimes = Array.isArray(remoteMonth[isoDate]) ? remoteMonth[isoDate] : [];
+
+  return new Set([...localTimes, ...remoteTimes]);
+}
+
+/* ==========================================================================
+   Sincronización en tiempo real con Google Calendar (Apps Script Web App)
+   ========================================================================== */
+
+function hasGoogleCalendarSync() {
+  return Boolean(CLINIC_CONFIG.googleCalendarApiUrl && CLINIC_CONFIG.googleCalendarApiUrl.trim());
+}
+
+function updateSyncStatusBadge(status, text) {
+  const el = document.getElementById("calendar-sync-status");
+  if (!el) return;
+  el.textContent = text;
+  el.className = `sync-status sync-status--${status}`;
+}
+
+async function fetchRemoteBusyForMonth(year, monthIndex, force = false) {
+  if (!hasGoogleCalendarSync()) {
+    updateSyncStatusBadge("local", "Agenda lista · Confirmación directa por WhatsApp");
+    return;
+  }
+
+  const monthNum = monthIndex + 1;
+  const monthKey = `${year}-${String(monthNum).padStart(2, "0")}`;
+  if (!force && state.loadedMonths.has(monthKey)) return;
+
+  state.isLoadingCalendar = true;
+  updateSyncStatusBadge("loading", "Sincronizando disponibilidad con Google Calendar…");
+
+  try {
+    const url = `${CLINIC_CONFIG.googleCalendarApiUrl}?action=busy&year=${year}&month=${monthNum}`;
+    const res = await fetch(url, { method: "GET" });
+    const data = await res.json();
+    if (data && data.ok && data.busy) {
+      state.remoteBusyByMonth[monthKey] = data.busy;
+      state.loadedMonths.add(monthKey);
+      updateSyncStatusBadge("live", "Sincronizado en tiempo real con Google Calendar");
+    } else {
+      updateSyncStatusBadge("warn", "No se pudo verificar Google Calendar; intenta recargar");
+    }
+  } catch {
+    updateSyncStatusBadge("warn", "Sin conexión con Google Calendar; confirmaremos por WhatsApp");
+  } finally {
+    state.isLoadingCalendar = false;
+    renderCalendar();
+    renderTimeSlots();
+    updateNextSlotCard();
+  }
+}
+
+async function createGoogleCalendarBooking(appt) {
+  if (!hasGoogleCalendarSync()) {
+    return { ok: true, localOnly: true };
+  }
+
+  const res = await fetch(CLINIC_CONFIG.googleCalendarApiUrl, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      action: "book",
+      code: appt.code,
+      date: appt.date,
+      time: appt.time,
+      duration: appt.duration,
+      reasonLabel: appt.reasonLabel,
+      planName: appt.planName,
+      modality: appt.modality,
+      patientName: appt.patientName,
+      patientPhone: appt.patientPhone,
+      notes: appt.notes,
+    }),
+  });
+  return res.json();
+}
+
+async function cancelGoogleCalendarBooking(appt) {
+  if (!hasGoogleCalendarSync() || !appt.eventId) return;
+  try {
+    await fetch(CLINIC_CONFIG.googleCalendarApiUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "cancel",
+        eventId: appt.eventId,
+        code: appt.code,
+      }),
+    });
+  } catch {
+    // Si falla la red, el usuario igual puede avisar por WhatsApp
+  }
 }
 
 /* ==========================================================================
@@ -755,8 +857,10 @@ function showBookingConfirmation(appt) {
   conf.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function handleBookingSubmit(event) {
+async function handleBookingSubmit(event) {
   event.preventDefault();
+  if (state.isSubmitting) return;
+
   const errorBox = document.getElementById("booking-error");
   errorBox.hidden = true;
 
@@ -809,15 +913,51 @@ function handleBookingSubmit(event) {
     patientPhone: phone,
     notes,
     status: "confirmed",
+    eventId: null,
+    syncedToGoogle: false,
     createdAt: new Date().toISOString(),
   };
+
+  const submitBtn = document.getElementById("btn-submit-booking");
+  const originalLabel = submitBtn.textContent;
+
+  if (hasGoogleCalendarSync()) {
+    state.isSubmitting = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Guardando en Google Calendar…";
+
+    try {
+      const result = await createGoogleCalendarBooking(appt);
+      if (!result || !result.ok) {
+        if (result && result.error === "SLOT_TAKEN") {
+          const [y, m] = appt.date.split("-").map(Number);
+          await fetchRemoteBusyForMonth(y, m - 1, true);
+          return showError("Alguien acaba de reservar ese horario en Google Calendar. Por favor elige otro horario.");
+        }
+        return showError("No pudimos registrar la cita en Google Calendar en este momento. Intenta de nuevo o escríbenos por WhatsApp.");
+      }
+
+      appt.eventId = result.eventId || null;
+      appt.syncedToGoogle = true;
+      const monthKey = appt.date.slice(0, 7);
+      if (!state.remoteBusyByMonth[monthKey]) state.remoteBusyByMonth[monthKey] = {};
+      if (!state.remoteBusyByMonth[monthKey][appt.date]) state.remoteBusyByMonth[monthKey][appt.date] = [];
+      state.remoteBusyByMonth[monthKey][appt.date].push(appt.time);
+    } catch {
+      return showError("Error de conexión con Google Calendar. Verifica tu internet e intenta nuevamente.");
+    } finally {
+      state.isSubmitting = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalLabel;
+    }
+  }
 
   saveAppointments([appt, ...state.appointments]);
   renderCalendar();
   renderTimeSlots();
   updateNextSlotCard();
   showBookingConfirmation(appt);
-  showToast("Cita reservada correctamente");
+  showToast(appt.syncedToGoogle ? "Cita guardada en Google Calendar" : "Cita reservada correctamente");
 }
 
 /* ==========================================================================
@@ -880,8 +1020,20 @@ function renderAppointmentsModal() {
   });
 
   listEl.querySelectorAll("[data-cancel-id]").forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       const id = btn.getAttribute("data-cancel-id");
+      const target = state.appointments.find((a) => a.id === id);
+      if (target && target.eventId) {
+        btn.disabled = true;
+        btn.textContent = "Cancelando…";
+        await cancelGoogleCalendarBooking(target);
+        const monthKey = target.date.slice(0, 7);
+        if (state.remoteBusyByMonth[monthKey] && state.remoteBusyByMonth[monthKey][target.date]) {
+          state.remoteBusyByMonth[monthKey][target.date] = state.remoteBusyByMonth[monthKey][target.date].filter(
+            (t) => t !== target.time
+          );
+        }
+      }
       saveAppointments(state.appointments.filter((a) => a.id !== id));
       if (state.lastConfirmed && state.lastConfirmed.id === id) {
         state.lastConfirmed = null;
@@ -977,6 +1129,7 @@ function init() {
   renderTimeSlots();
   updateSummary();
   updateNextSlotCard();
+  fetchRemoteBusyForMonth(state.viewYear, state.viewMonth);
 
   document.getElementById("btn-reason-book").addEventListener("click", () => {
     showBookingForm();
@@ -1007,6 +1160,7 @@ function init() {
       state.viewYear -= 1;
     }
     renderCalendar();
+    fetchRemoteBusyForMonth(state.viewYear, state.viewMonth);
   });
 
   document.getElementById("cal-next").addEventListener("click", () => {
@@ -1016,6 +1170,7 @@ function init() {
       state.viewYear += 1;
     }
     renderCalendar();
+    fetchRemoteBusyForMonth(state.viewYear, state.viewMonth);
   });
 
   document.getElementById("booking-form").addEventListener("submit", handleBookingSubmit);

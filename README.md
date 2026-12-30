@@ -25,6 +25,7 @@ Portal web y sistema de agendamiento de citas online para **AYA Profesionales de
 
 ## Personalización rápida
 
+- **Conectar con Google Calendar (gratis):** sigue los 3 pasos en [google-calendar/INSTALACION.md](google-calendar/INSTALACION.md) usando `google-calendar/Code.gs` y pega la URL `/exec` en `CLINIC_CONFIG.googleCalendarApiUrl` dentro de `app.js`.
 - **Horarios, motivos, planes y datos de contacto:** edita el objeto `CLINIC_CONFIG` al inicio de `app.js`.
 - **Fotografías reales:** reemplaza `assets/hero-clinic.jpg` (consultorio) y `assets/valoracion-clinica.jpg` (sección *Sobre mí*) manteniendo los mismos nombres de archivo.
 
