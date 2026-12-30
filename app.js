@@ -13,9 +13,9 @@ const CLINIC_CONFIG = {
   website: "ayafisioterapeuta.coldesoft.com",
   address: "Ciudadela Colpuertos, 3 etapa, Casa 14, Buenaventura - Valle",
   storageKey: "aya_fisioterapia_appointments_v2",
-  // Pega aquí la URL /exec de tu Google Apps Script (ver google-calendar/INSTALACION.md)
-  // Cuando esté configurada, las citas se guardan y bloquean en tiempo real en Google Calendar.
-  googleCalendarApiUrl: "",
+  // URL /exec de Google Apps Script (ver google-calendar/INSTALACION.md)
+  // Las citas se guardan y bloquean en tiempo real en Google Calendar.
+  googleCalendarApiUrl: "https://script.google.com/macros/s/AKfycbwcJ_UYbtW-OuqWGmE9XGX7q7so3Q8W7xltFFpcmBpuU7S8Nmo14gUpMB57pVB1Xc4/exec",
 
   schedule: {
     weekday: {
