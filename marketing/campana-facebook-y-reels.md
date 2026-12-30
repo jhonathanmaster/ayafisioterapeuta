@@ -22,6 +22,7 @@ Facebook/Instagram revisa estrictamente los anuncios médicos. Para que te aprue
 > **Consejos técnicos rápidos para grabar con el celular:**
 > - Graba en vertical (`9:16`), con luz natural de frente (junto a una ventana), cámara trasera limpia y sin música de fondo al hablar (la música suave se agrega en Facebook/Instagram al 8–12 % de volumen).
 > - Activa subtítulos automáticos grandes en el centro (fuera de los bordes superior e inferior para que la interfaz de Reels no los tape).
+> - **Regla fija para TODOS los videos publicitarios de AYA:** incluye siempre en los últimos 4–5 segundos el texto en pantalla **"Escríbenos por WhatsApp · 312 822 0688"**, señala el botón inferior del anuncio y usa el enlace directo `https://wa.me/573128220688` como primer contacto en la descripción.
 
 ---
 
@@ -74,8 +75,8 @@ Facebook/Instagram revisa estrictamente los anuncios médicos. Para que te aprue
 > ✅ Movilidad, equilibrio y prevención de caídas en adultos mayores
 >
 > 👩‍⚕️ Atiende: **Angie Yulieth Arroyo Arroyo** — Fisioterapeuta y Magíster en Derecho Médico.
-> 📅 Reserva tu horario en tiempo real: https://ayafisioterapeuta.coldesoft.com/
-> 📲 WhatsApp: 312 822 0688
+> 📲 **Contáctanos directo por WhatsApp:** 312 822 0688 (https://wa.me/573128220688)
+> 📅 También puedes consultar horarios disponibles en: https://ayafisioterapeuta.coldesoft.com/
 >
 > #FisioterapiaADomicilio #Buenaventura #RehabilitacionPostoperatoria #AdultoMayor #ValleDelCauca #FisioterapiaColombia
 
@@ -102,9 +103,9 @@ Facebook/Instagram revisa estrictamente los anuncios médicos. Para que te aprue
 > 🔹 Revisión de historia clínica y conceptos técnicos fisioterapéuticos
 > 🔹 Orientación clara sobre derechos y continuidad en rehabilitación
 >
+> 📲 **Contáctanos directo por WhatsApp:** 312 822 0688 (https://wa.me/573128220688)
 > 📍 Ciudadela Colpuertos, 3 etapa, Casa 14 — Buenaventura, Valle.
-> 📅 Agenda tu cita online: https://ayafisioterapeuta.coldesoft.com/
-> 📲 WhatsApp: 312 822 0688
+> 📅 También puedes agendar online en: https://ayafisioterapeuta.coldesoft.com/
 >
 > #DerechoMedico #FisioterapiaBuenaventura #SaludColombia #Rehabilitacion #Buenaventura #AYARehabilitacion
 
